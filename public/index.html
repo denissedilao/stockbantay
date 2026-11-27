@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STOCKBANTAY</title>
+<style>
+:root{--bg:#f6efe4;--card:#fffaf2;--ink:#2b1d14;--mute:#7a6757;--brown:#5a3a26;--line:#e2d4c1;--red:#b3261e;--redbg:#fbe3e0;--amb:#9a5b00;--ambbg:#fdecc8;--grn:#2e6b3a;--grnbg:#dcefd9}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1611;--card:#2a2019;--ink:#f3e8da;--mute:#b6a291;--brown:#d9b38c;--line:#46372b;--redbg:#4a2420;--red:#ff9a90;--ambbg:#4a3512;--amb:#f5c46b;--grnbg:#22402a;--grn:#9fd8a8}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 .4em;color:var(--brown)}
+h1{font-size:1.7rem}h2{font-size:1.25rem}
+button,input,select{font:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:220px;background:var(--brown);color:#f6efe4;padding:24px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{font-family:Georgia,serif;font-size:1.3rem;margin:0 8px 18px;letter-spacing:.04em}
+.side button{background:none;border:0;color:#f6efe4;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer}
+.side button.on,.side button:hover{background:rgba(255,255,255,.16)}
+.side .sp{flex:1}
+main{flex:1;padding:28px;max-width:860px;width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.row small,.mute{color:var(--mute)}
+.tag{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.t-Out{background:var(--redbg);color:var(--red)}.t-Low{background:var(--ambbg);color:var(--amb)}.t-OK{background:var(--grnbg);color:var(--grn)}
+.btn{background:var(--brown);color:#fff8ef;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-weight:600}
+@media(prefers-color-scheme:dark){.btn{color:#2a1a0e}}
+.btn.ghost{background:none;color:var(--brown);border:1px solid var(--brown)}.btn.danger{background:var(--red);color:#fff}
+.btn:disabled{opacity:.5}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.err{color:var(--red);font-size:.9rem;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--brown);color:#fff8ef;border-color:var(--brown)}
+.login{max-width:380px;margin:9vh auto;padding:0 18px}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.grid .card{margin:0;text-align:center}.grid b{font-size:1.6rem;display:block;font-family:Georgia,serif}
+.bar{display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal .card{max-width:340px;width:100%}.modal .acts{display:flex;gap:8px;margin-top:14px}.modal .acts .btn{flex:1}
+.back{background:none;border:0;color:var(--brown);cursor:pointer;padding:0;margin-bottom:10px;font-weight:600}
+@media(max-width:720px){.side{display:none}main{padding:18px 16px 96px}.bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--brown);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bar button{flex:1;background:none;border:0;color:#f6efe4;padding:10px 2px;font-size:.78rem;cursor:pointer;border-radius:8px}.bar button.on{background:rgba(255,255,255,.18)}}
+</style></head><body><div id="root"></div>
+<script>
+const S={token:null,role:null,username:null,items:[],rev:[],tab:'home',view:null,sel:null,role_tab:'owner',err:'',msg:'',logs:[],users:[],showLogout:false,loading:false,count:'',min:'',busy:false};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(method,path,body){
+  const r=await fetch(path,{method,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,d};
+}
+const tagCls=s=>s==='Out of stock'?'Out':s;
+const tag=s=>`<span class="tag t-${tagCls(s)}">${s}</span>`;
+const isOwner=()=>S.role==='owner';
+async function refresh(){const r=await api('GET','/api/state');if(r.status===401){logout(true);return}S.items=r.d.items||[];S.rev=r.d.rev||[];}
+function logout(){S.token=null;S.role=null;S.showLogout=false;S.tab='home';S.view=null;S.err='';render()}
+function go(tab,view=null,sel=null){S.tab=tab;S.view=view;S.sel=sel;S.err='';S.msg='';S.count='';S.min='';render()}
+const active=()=>S.items.filter(i=>i.status==='ACTIVE');
+const attention=()=>active().filter(i=>i.s!=='OK');
+
+function loginView(){
+  return `<div class="login"><h1>STOCKBANTAY</h1><p class="mute">Know what is about to run out before you open.</p>
+  <div class="card"><div class="tabs"><button class="${S.role_tab==='owner'?'on':''}" onclick="S.role_tab='owner';render()">Owner</button><button class="${S.role_tab==='staff'?'on':''}" onclick="S.role_tab='staff';render()">Staff</button></div>
+  <label for="u">Username</label><input id="u" autocomplete="username" autocapitalize="none"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
+  <div class="err" id="lerr">${esc(S.err)}</div><button class="btn" style="width:100%;margin-top:14px" id="lb" onclick="doLogin()">Log in</button></div></div>`;
+}
+async function doLogin(){
+  const username=$('#u').value.trim(),password=$('#p').value;
+  if(!username||!password){S.err='Enter your username and password.';render();return}
+  const r=await api('POST','/api/login',{role:S.role_tab,username,password});
+  if(!r.ok){S.err=r.status===429?'Too many attempts. Try again in a minute.':(r.d.error||'Login failed.');render();return}
+  S.token=r.d.token;S.role=r.d.role;S.username=r.d.username;S.err='';await refresh();go('home');
+}
+function shell(inner){
+  const nav=[['home','Home'],['items',isOwner()?'Items':'Ingredients'],['log','Log Stock'],['alerts','Alerts'],...(isOwner()?[['accounts','Accounts']]:[])];
+  const n=nav.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}${k==='alerts'&&attention().length?` (${attention().length})`:''}</button>`).join('');
+  return `<div class="app"><nav class="side"><div class="logo">STOCKBANTAY</div>${n}<div class="sp"></div><div class="mute" style="padding:0 12px;color:#d9c7b0;font-size:.85rem">${esc(S.username)} · ${S.role}</div><button onclick="S.showLogout=true;render()">Log out</button></nav>
+  <main>${inner}</main><nav class="bar">${n}<button onclick="S.showLogout=true;render()">Log out</button></nav></div>
+  ${S.showLogout?`<div class="modal"><div class="card"><h2>Log out?</h2><p class="mute">You will need to log in again.</p><div class="acts"><button class="btn ghost" onclick="S.showLogout=false;render()">Cancel</button><button class="btn" onclick="logout()">Log Out</button></div></div></div>`:''}`;
+}
+const itemRow=(i,to)=>`<div class="card row" onclick="${to}"><div><b>${esc(i.n)}</b><br><small>${i.c} ${esc(i.u)} · minimum ${i.m}</small></div>${tag(i.s)}</div>`;
+
+function home(){
+  const a=active(),at=attention(),out=a.filter(i=>i.s==='Out of stock').length,low=a.filter(i=>i.s==='Low').length;
+  return `<h1>Home</h1><div class="grid"><div class="card"><b>${out}</b><small class="mute">Out of stock</small></div><div class="card"><b>${low}</b><small class="mute">Low</small></div><div class="card"><b>${a.length-out-low}</b><small class="mute">OK</small></div></div>
+  <h2>Needs attention</h2>${at.length?at.map(i=>itemRow(i,`go('items','detail',${i.id})`)).join(''):'<div class="card empty">Everything is stocked. You are ready to open.</div>'}`;
+}
+function itemsView(){
+  if(S.view==='add')return addView();
+  if(S.view==='detail')return detail();
+  const act=active(),arc=S.items.filter(i=>i.status==='ARCHIVED');
+  return `<h1>${isOwner()?'Items':'Ingredients'}</h1>${isOwner()?`<p><button class="btn" onclick="go('items','add')">Add ingredient</button></p>`:''}
+  ${act.length?act.map(i=>itemRow(i,`go('items','detail',${i.id})`)).join(''):'<div class="card empty">No stock records yet.</div>'}
+  ${isOwner()&&arc.length?`<h2 style="margin-top:22px">Archived</h2>${arc.map(i=>`<div class="card row" style="cursor:default"><div><b>${esc(i.n)}</b></div><div><button class="btn ghost" onclick="setStatus(${i.id},'ACTIVE')">Restore</button> <button class="btn danger" onclick="del(${i.id})">Delete permanently</button></div></div>`).join('')}`:''}`;
+}
+function addView(){
+  return `<button class="back" onclick="go('items')">← Back</button><h1>Add ingredient</h1><div class="card">
+  <label for="an">Name</label><input id="an" maxlength="60"><label for="au">Unit (kg, L, pcs)</label><input id="au" maxlength="20">
+  <label for="ac">Current stock</label><input id="ac" type="number" min="0" step="any" inputmode="decimal"><label for="am">Minimum stock</label><input id="am" type="number" min="0" step="any" inputmode="decimal">
+  <div class="err">${esc(S.err)}</div><button class="btn" style="margin-top:12px" onclick="addItem()">Save ingredient</button></div>`;
+}
+async function addItem(){
+  const b={n:$('#an').value.trim(),u:$('#au').value.trim(),c:parseFloat($('#ac').value),m:parseFloat($('#am').value)};
+  if(!b.n||!b.u||isNaN(b.c)||isNaN(b.m)||b.c<0||b.m<0){S.err='Fill in every field with valid values.';render();return}
+  const r=await api('POST','/api/items',b);if(!r.ok){S.err=r.d.error;render();return}await refresh();go('items');
+}
+function detail(){
+  const i=S.items.find(x=>x.id===S.sel);if(!i)return `<button class="back" onclick="go('items')">← Back</button><div class="empty">Not found.</div>`;
+  if(!S._logsFor||S._logsFor!==i.id+':'+i.c){S._logsFor=i.id+':'+i.c;api('GET','/api/items/'+i.id+'/logs').then(r=>{S.logs=r.d.logs||[];render()})}
+  return `<button class="back" onclick="go('items')">← Back</button><h1>${esc(i.n)}</h1><div class="card"><div class="row" style="cursor:default"><div><b style="font-size:1.4rem">${i.c} ${esc(i.u)}</b><br><small>Minimum ${i.m} ${esc(i.u)}</small></div>${tag(i.s)}</div></div>
+  <p><button class="btn" onclick="go('log','count',${i.id})">Update count</button> ${isOwner()?`<button class="btn ghost" onclick="setStatus(${i.id},'ARCHIVED')">Archive ingredient</button> <button class="btn danger" onclick="del(${i.id})">Delete ingredient</button>`:''}</p>
+  <h2>Recent counts</h2>${S.logs.length?S.logs.map(l=>`<div class="card"><b>${l.quantity} ${esc(i.u)}</b> <small class="mute">· ${esc(l.user)} · ${new Date(l.logged_at).toLocaleString()}</small></div>`).join(''):'<div class="card empty">No counts yet.</div>'}`;
+}
+async function setStatus(id,status){await api('PATCH','/api/items/'+id+'/status',{status});await refresh();go('items')}
+async function del(id){if(!confirm('Delete this ingredient and its history? This cannot be undone.'))return;await api('DELETE','/api/items/'+id);await refresh();go('items')}
+function logStock(){
+  if(S.view==='saved'){const i=S.items.find(x=>x.id===S.sel)||{};return `<h1>Count saved</h1><div class="card"><b>${esc(i.n||'')}</b>: ${i.c} ${esc(i.u||'')} ${i.s?tag(i.s):''}</div><button class="btn" onclick="go('log')">Count another</button> <button class="btn ghost" onclick="go('home')">Back to Home</button>`}
+  if(S.view==='count'){
+    const i=S.items.find(x=>x.id===S.sel);if(!i)return '';
+    return `<button class="back" onclick="go('log')">← Back</button><h1>${esc(i.n)}</h1><div class="card"><label for="cc">Current stock (${esc(i.u)})</label><input id="cc" type="number" min="0" step="any" inputmode="decimal" value="${esc(S.count)}">
+    ${isOwner()?`<label for="cm">Minimum stock</label><input id="cm" type="number" min="0" step="any" inputmode="decimal" value="${S.min!==''?esc(S.min):i.m}">`:`<p class="mute">Minimum stock: ${i.m} ${esc(i.u)}</p>`}
+    <div class="err">${esc(S.err)}</div><button class="btn" style="margin-top:12px" onclick="saveCount(${i.id})">Save Count</button></div>`;
+  }
+  const a=active();return `<h1>Log Stock</h1><p class="mute">Pick an ingredient to count.</p>${a.length?a.map(i=>itemRow(i,`go('log','count',${i.id})`)).join(''):'<div class="card empty">No stock records yet.</div>'}`;
+}
+async function saveCount(id){
+  const c=parseFloat($('#cc').value);S.count=$('#cc').value;
+  if($('#cc').value.trim()===''){S.err='Required';render();return}
+  if(isNaN(c)||c<0){S.err='Enter a number that is 0 or more.';render();return}
+  const b={c};if(isOwner()&&$('#cm')){const m=parseFloat($('#cm').value);if(!isNaN(m)&&m>=0)b.m=m}
+  const r=await api('PUT','/api/items/'+id,b);if(!r.ok){S.err=r.d.error;render();return}await refresh();go('log','saved',id);
+}
+function alerts(){
+  if(S.view==='alert'){
+    const i=S.items.find(x=>x.id===S.sel);if(!i)return '';const done=S.rev.includes(i.id);
+    return `<button class="back" onclick="go('alerts')">← Back</button><h1>${esc(i.n)}</h1><div class="card"><b>${i.c} ${esc(i.u)}</b> left. Minimum is ${i.m} ${esc(i.u)}. ${tag(i.s)}</div>
+    ${done?'<div class="card" style="background:var(--grnbg);color:var(--grn)"><b>Alert reviewed</b></div>':`<button class="btn" onclick="review(${i.id})">Mark as Reviewed</button>`}`;
+  }
+  const at=attention();return `<h1>Alerts</h1>${at.length?at.map(i=>`<div class="card row" onclick="go('alerts','alert',${i.id})"><div><b>${esc(i.n)}</b><br><small>${i.c} ${esc(i.u)} left · minimum ${i.m}</small></div><div>${tag(i.s)}${S.rev.includes(i.id)?' <small class="mute">Reviewed</small>':''}</div></div>`).join(''):'<div class="card empty">No low-stock alerts.</div>'}`;
+}
+async function review(id){await api('POST','/api/items/'+id+'/review');await refresh();render()}
+function accounts(){
+  if(!S._users){api('GET','/api/users').then(r=>{S.users=r.d.users||[];S._users=true;render()})}
+  return `<h1>Accounts</h1>${S.users.map(u=>`<div class="card row" style="cursor:default"><div><b>${esc(u.username)}</b> <small class="mute">· ${u.role}</small></div>${u.username!==S.username?`<button class="btn ghost" onclick="delUser('${esc(u.username)}')">Delete</button>`:'<small class="mute">You</small>'}</div>`).join('')}
+  <h2 style="margin-top:20px">Add account</h2><div class="card"><label for="nu">Username</label><input id="nu" autocapitalize="none"><label for="np">Password (6+ characters)</label><input id="np" type="password"><label for="nr">Role</label><select id="nr"><option value="staff">Staff</option><option value="owner">Owner</option></select>
+  <div class="err">${esc(S.err)}</div><button class="btn" style="margin-top:12px" onclick="addUser()">Add account</button></div>
+  <h2 style="margin-top:20px">Change my password</h2><div class="card"><label for="cp">Current password</label><input id="cp" type="password"><label for="cn">New password</label><input id="cn" type="password"><div class="err" id="perr">${esc(S.msg)}</div><button class="btn" style="margin-top:12px" onclick="chPw()">Change password</button></div>`;
+}
+async function addUser(){const r=await api('POST','/api/users',{username:$('#nu').value,password:$('#np').value,role:$('#nr').value});if(!r.ok){S.err=r.d.error;render();return}S._users=false;S.err='';render()}
+async function delUser(u){if(!confirm('Delete account '+u+'?'))return;await api('DELETE','/api/users',{username:u});S._users=false;render()}
+async function chPw(){const r=await api('PUT','/api/password',{current:$('#cp').value,password:$('#cn').value});S.msg=r.ok?'Password changed.':r.d.error;render()}
+
+function render(){
+  const focus=document.activeElement&&document.activeElement.id,val=focus&&document.activeElement.value;
+  if(!S.token){$('#root').innerHTML=loginView();}
+  else{
+    const body={home,items:itemsView,log:logStock,alerts,accounts}[S.tab]();
+    $('#root').innerHTML=shell(body);
+  }
+  if(focus&&$('#'+focus)){const e=$('#'+focus);if(val!==undefined&&e.value!==val)e.value=val;}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.token&&$('#p'))doLogin()});
+render();
+</script></body></html>

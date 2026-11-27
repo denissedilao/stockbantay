@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: stockbantay
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    autoDeploy: true
+    envVars:
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: STAFF_PASSWORD
+        sync: false
