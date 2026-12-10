@@ -1,0 +1,83 @@
+{
+  "users": [
+    {
+      "username": "owner",
+      "role": "owner",
+      "salt": "2f7ea7d520ebdee596227a03dc808fd0",
+      "hash": "a335a693333677227171513baf8095dd404c5dede6eb7da0fbd0ccdf3cd2747c"
+    },
+    {
+      "username": "staff",
+      "role": "staff",
+      "salt": "bb3536e958f9c790e393ac4d14861292",
+      "hash": "ec17894fbe8fa16afc063a91d2169f878a37747bd2fd84447afa997596b06df3"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "n": "LPG Gas",
+      "u": "tank",
+      "c": 0,
+      "m": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-12-10T03:12:38.434Z"
+    },
+    {
+      "id": 2,
+      "n": "Fresh Milk",
+      "u": "L",
+      "c": 3,
+      "m": 5,
+      "status": "ACTIVE",
+      "created_at": "2026-12-10T03:12:38.434Z"
+    },
+    {
+      "id": 3,
+      "n": "Coffee Beans",
+      "u": "kg",
+      "c": 8,
+      "m": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-12-10T03:12:38.434Z"
+    },
+    {
+      "id": 4,
+      "n": "Sugar",
+      "u": "kg",
+      "c": 6,
+      "m": 2,
+      "status": "ACTIVE",
+      "created_at": "2026-12-10T03:12:38.434Z"
+    },
+    {
+      "id": 5,
+      "n": "Paper Cups",
+      "u": "pcs",
+      "c": 120,
+      "m": 50,
+      "status": "ACTIVE",
+      "created_at": "2026-12-10T03:12:38.434Z"
+    }
+  ],
+  "logs": [],
+  "reminders": [
+    {
+      "id": 1,
+      "ingredient_id": 1,
+      "message": "LPG Gas is out of stock.",
+      "is_resolved": false,
+      "created_at": "2026-12-10T03:12:38.434Z"
+    },
+    {
+      "id": 2,
+      "ingredient_id": 2,
+      "message": "Fresh Milk is low (3 L left, minimum 5 L).",
+      "is_resolved": false,
+      "created_at": "2026-12-10T03:12:38.434Z"
+    }
+  ],
+  "nextItem": 6,
+  "nextLog": 1,
+  "nextReminder": 3
+}
