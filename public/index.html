@@ -1,163 +1,1087 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STOCKBANTAY</title>
-<style>
-:root{--bg:#f6efe4;--card:#fffaf2;--ink:#2b1d14;--mute:#7a6757;--brown:#5a3a26;--line:#e2d4c1;--red:#b3261e;--redbg:#fbe3e0;--amb:#9a5b00;--ambbg:#fdecc8;--grn:#2e6b3a;--grnbg:#dcefd9}
-@media(prefers-color-scheme:dark){:root{--bg:#1d1611;--card:#2a2019;--ink:#f3e8da;--mute:#b6a291;--brown:#d9b38c;--line:#46372b;--redbg:#4a2420;--red:#ff9a90;--ambbg:#4a3512;--amb:#f5c46b;--grnbg:#22402a;--grn:#9fd8a8}}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 .4em;color:var(--brown)}
-h1{font-size:1.7rem}h2{font-size:1.25rem}
-button,input,select{font:inherit}
-.app{display:flex;min-height:100vh}
-.side{width:220px;background:var(--brown);color:#f6efe4;padding:24px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
-.logo{font-family:Georgia,serif;font-size:1.3rem;margin:0 8px 18px;letter-spacing:.04em}
-.side button{background:none;border:0;color:#f6efe4;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer}
-.side button.on,.side button:hover{background:rgba(255,255,255,.16)}
-.side .sp{flex:1}
-main{flex:1;padding:28px;max-width:860px;width:100%}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-.row small,.mute{color:var(--mute)}
-.tag{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.t-Out{background:var(--redbg);color:var(--red)}.t-Low{background:var(--ambbg);color:var(--amb)}.t-OK{background:var(--grnbg);color:var(--grn)}
-.btn{background:var(--brown);color:#fff8ef;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;font-weight:600}
-@media(prefers-color-scheme:dark){.btn{color:#2a1a0e}}
-.btn.ghost{background:none;color:var(--brown);border:1px solid var(--brown)}.btn.danger{background:var(--red);color:#fff}
-.btn:disabled{opacity:.5}
-label{display:block;font-weight:600;margin:12px 0 4px}
-input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-.err{color:var(--red);font-size:.9rem;margin-top:4px}
-.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer}
-.tabs button.on{background:var(--brown);color:#fff8ef;border-color:var(--brown)}
-.login{max-width:380px;margin:9vh auto;padding:0 18px}
-.empty{text-align:center;color:var(--mute);padding:28px 10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.grid .card{margin:0;text-align:center}.grid b{font-size:1.6rem;display:block;font-family:Georgia,serif}
-.bar{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
-.modal .card{max-width:340px;width:100%}.modal .acts{display:flex;gap:8px;margin-top:14px}.modal .acts .btn{flex:1}
-.back{background:none;border:0;color:var(--brown);cursor:pointer;padding:0;margin-bottom:10px;font-weight:600}
-@media(max-width:720px){.side{display:none}main{padding:18px 16px 96px}.bar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--brown);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-.bar button{flex:1;background:none;border:0;color:#f6efe4;padding:10px 2px;font-size:.78rem;cursor:pointer;border-radius:8px}.bar button.on{background:rgba(255,255,255,.18)}}
-</style></head><body><div id="root"></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STOCKBANTAY</title>
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --card: #FFFDF9;
+      --ink: #2B211B;
+      --mute: #6F5E52;
+      --brown: #5B351F;
+      --brown-hover: #472816;
+      --line: #E3D8C8;
+      --red: #A52822;
+      --redbg: #FBEAE8;
+      --amb: #8A6414;
+      --ambbg: #FDF3DC;
+      --grn: #2F6B45;
+      --grnbg: #E6F3EB;
+      --radius: 8px;
+      --btn-h: 44px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1E1713;
+        --card: #2A201A;
+        --ink: #F5EDE3;
+        --mute: #B9A696;
+        --brown: #8C583A;
+        --brown-hover: #74462C;
+        --line: #43342B;
+        --red: #FF9B95;
+        --redbg: #4A2320;
+        --amb: #F5C669;
+        --ambbg: #483513;
+        --grn: #9CD8B0;
+        --grnbg: #203E2A;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--brown);
+    }
+    h1 { font-size: 24px; line-height: 32px; margin-bottom: 16px; }
+    h2 { font-size: 20px; line-height: 28px; margin-top: 24px; margin-bottom: 12px; }
+
+    button, input, select { font: inherit; }
+
+    .app { display: flex; min-height: 100vh; }
+
+    /* Desktop Left Sidebar */
+    .side {
+      width: 240px;
+      background: var(--brown);
+      color: #F7F4EF;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 8px 16px;
+      letter-spacing: .03em;
+      color: #FFFDF9;
+    }
+    .side button {
+      background: none;
+      border: 0;
+      color: #F7F4EF;
+      text-align: left;
+      min-height: var(--btn-h);
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 500;
+    }
+    .side button.on, .side button:hover {
+      background: rgba(255, 255, 255, .16);
+    }
+    .side .sp { flex: 1; }
+    .side-meta {
+      padding: 8px 12px;
+      color: #EADFD2;
+      font-size: 14px;
+      border-top: 1px solid rgba(255, 255, 255, .16);
+      margin-top: 8px;
+    }
+
+    main {
+      flex: 1;
+      padding: 32px 24px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 0 0 16px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .row:hover { border-color: var(--brown); }
+    .row small, .mute { color: var(--mute); font-size: 14px; }
+
+    /* Status & Kind Badges */
+    .tag {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t-Out { background: var(--redbg); color: var(--red); }
+    .t-Low { background: var(--ambbg); color: var(--amb); }
+    .t-OK { background: var(--grnbg); color: var(--grn); }
+    .t-kind {
+      background: rgba(91, 53, 31, .1);
+      color: var(--brown);
+      font-size: 12px;
+      padding: 2px 8px;
+      margin-left: 6px;
+    }
+
+    /* Buttons (44px min height, 8px radius) */
+    .btn {
+      background: var(--brown);
+      color: #FFFDF9;
+      border: 1px solid var(--brown);
+      border-radius: var(--radius);
+      min-height: var(--btn-h);
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:hover:not(:disabled) { background: var(--brown-hover); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--brown);
+      border: 1px solid var(--brown);
+    }
+    .btn.ghost:hover:not(:disabled) {
+      background: rgba(91, 53, 31, .08);
+    }
+    .btn.danger {
+      background: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* Form Inputs & Inline Validation */
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 16px 0 6px;
+      color: var(--ink);
+    }
+    label:first-child { margin-top: 0; }
+    input, select {
+      width: 100%;
+      min-height: var(--btn-h);
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 16px;
+    }
+    input:focus, select:focus {
+      outline: 2px solid rgba(91, 53, 31, .25);
+      border-color: var(--brown);
+    }
+    input.invalid, select.invalid {
+      border-color: var(--red);
+      outline: 1px solid var(--red);
+    }
+    .err {
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Feedback Banners */
+    .banner {
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin: 0 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-left: 4px solid;
+    }
+    .banner.success {
+      background: var(--grnbg);
+      color: var(--grn);
+      border-left-color: var(--grn);
+    }
+    .banner.warning {
+      background: var(--ambbg);
+      color: var(--amb);
+      border-left-color: var(--amb);
+    }
+    .banner.error {
+      background: var(--redbg);
+      color: var(--red);
+      border-left-color: var(--red);
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tabs button {
+      flex: 1;
+      min-height: var(--btn-h);
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .tabs button.on {
+      background: var(--brown);
+      color: #FFFDF9;
+      border-color: var(--brown);
+    }
+
+    .login {
+      max-width: 400px;
+      margin: 8vh auto;
+      padding: 0 16px;
+    }
+    .empty {
+      text-align: center;
+      color: var(--mute);
+      padding: 32px 16px;
+    }
+
+    /* Summary Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .grid .card {
+      margin: 0;
+      text-align: center;
+    }
+    .grid b {
+      font-size: 24px;
+      line-height: 32px;
+      display: block;
+      font-family: Georgia, serif;
+      margin-bottom: 4px;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 33, 27, .55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 50;
+    }
+    .modal .card {
+      max-width: 360px;
+      width: 100%;
+      margin: 0;
+    }
+    .modal .acts {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .modal .acts .btn { flex: 1; }
+
+    .back {
+      background: none;
+      border: 0;
+      color: var(--brown);
+      cursor: pointer;
+      padding: 0;
+      min-height: var(--btn-h);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    /* Mobile Bottom Navigation */
+    .bar { display: none; }
+    @media (max-width: 720px) {
+      .side { display: none; }
+      main { padding: 24px 16px 96px; }
+      .grid { grid-template-columns: 1fr; gap: 8px; }
+      .bar {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--brown);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        gap: 4px;
+        z-index: 40;
+      }
+      .bar button {
+        flex: 1;
+        min-height: var(--btn-h);
+        background: none;
+        border: 0;
+        color: #F7F4EF;
+        padding: 6px 4px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: var(--radius);
+      }
+      .bar button.on {
+        background: rgba(255, 255, 255, .2);
+      }
+    }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+
 <script>
-const S={token:null,role:null,username:null,items:[],rev:[],tab:'home',view:null,sel:null,role_tab:'owner',err:'',msg:'',logs:[],users:[],showLogout:false,loading:false,count:'',min:'',busy:false};
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function api(method,path,body){
-  const r=await fetch(path,{method,headers:{'Content-Type':'application/json',...(S.token?{Authorization:'Bearer '+S.token}:{})},body:body?JSON.stringify(body):undefined});
-  const d=await r.json().catch(()=>({}));return{ok:r.ok,status:r.status,d};
-}
-const tagCls=s=>s==='Out of stock'?'Out':s;
-const tag=s=>`<span class="tag t-${tagCls(s)}">${s}</span>`;
-const isOwner=()=>S.role==='owner';
-async function refresh(){const r=await api('GET','/api/state');if(r.status===401){logout(true);return}S.items=r.d.items||[];S.rev=r.d.rev||[];}
-function logout(){S.token=null;S.role=null;S.showLogout=false;S.tab='home';S.view=null;S.err='';render()}
-function go(tab,view=null,sel=null){S.tab=tab;S.view=view;S.sel=sel;S.err='';S.msg='';S.count='';S.min='';render()}
-const active=()=>S.items.filter(i=>i.status==='ACTIVE');
-const attention=()=>active().filter(i=>i.s!=='OK');
+const S = {
+  token: null,
+  role: null,
+  username: null,
+  items: [],
+  rev: [],
+  tab: 'home',
+  view: null,
+  sel: null,
+  role_tab: 'owner',
+  catalog_tab: 'all', // 'all' | 'ingredient' | 'item'
+  add_kind: 'ingredient', // 'ingredient' | 'item'
+  err: '',
+  msg: '',
+  msgType: 'success',
+  logs: [],
+  users: [],
+  showLogout: false,
+  count: '',
+  min: '',
+  busy: false
+};
 
-function loginView(){
-  return `<div class="login"><h1>STOCKBANTAY</h1><p class="mute">Know what is about to run out before you open.</p>
-  <div class="card"><div class="tabs"><button class="${S.role_tab==='owner'?'on':''}" onclick="S.role_tab='owner';render()">Owner</button><button class="${S.role_tab==='staff'?'on':''}" onclick="S.role_tab='staff';render()">Staff</button></div>
-  <label for="u">Username</label><input id="u" autocomplete="username" autocapitalize="none"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password">
-  <div class="err" id="lerr">${esc(S.err)}</div><button class="btn" style="width:100%;margin-top:14px" id="lb" onclick="doLogin()">Log in</button></div></div>`;
-}
-async function doLogin(){
-  const username=$('#u').value.trim(),password=$('#p').value;
-  if(!username||!password){S.err='Enter your username and password.';render();return}
-  const r=await api('POST','/api/login',{role:S.role_tab,username,password});
-  if(!r.ok){S.err=r.status===429?'Too many attempts. Try again in a minute.':(r.d.error||'Login failed.');render();return}
-  S.token=r.d.token;S.role=r.d.role;S.username=r.d.username;S.err='';await refresh();go('home');
-}
-function shell(inner){
-  const nav=[['home','Home'],['items',isOwner()?'Items':'Ingredients'],['log','Log Stock'],['alerts','Alerts'],...(isOwner()?[['accounts','Accounts']]:[])];
-  const n=nav.map(([k,l])=>`<button class="${S.tab===k?'on':''}" onclick="go('${k}')">${l}${k==='alerts'&&attention().length?` (${attention().length})`:''}</button>`).join('');
-  return `<div class="app"><nav class="side"><div class="logo">STOCKBANTAY</div>${n}<div class="sp"></div><div class="mute" style="padding:0 12px;color:#d9c7b0;font-size:.85rem">${esc(S.username)} · ${S.role}</div><button onclick="S.showLogout=true;render()">Log out</button></nav>
-  <main>${inner}</main><nav class="bar">${n}<button onclick="S.showLogout=true;render()">Log out</button></nav></div>
-  ${S.showLogout?`<div class="modal"><div class="card"><h2>Log out?</h2><p class="mute">You will need to log in again.</p><div class="acts"><button class="btn ghost" onclick="S.showLogout=false;render()">Cancel</button><button class="btn" onclick="logout()">Log Out</button></div></div></div>`:''}`;
-}
-const itemRow=(i,to)=>`<div class="card row" onclick="${to}"><div><b>${esc(i.n)}</b><br><small>${i.c} ${esc(i.u)} · minimum ${i.m}</small></div>${tag(i.s)}</div>`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
 
-function home(){
-  const a=active(),at=attention(),out=a.filter(i=>i.s==='Out of stock').length,low=a.filter(i=>i.s==='Low').length;
-  return `<h1>Home</h1><div class="grid"><div class="card"><b>${out}</b><small class="mute">Out of stock</small></div><div class="card"><b>${low}</b><small class="mute">Low</small></div><div class="card"><b>${a.length-out-low}</b><small class="mute">OK</small></div></div>
-  <h2>Needs attention</h2>${at.length?at.map(i=>itemRow(i,`go('items','detail',${i.id})`)).join(''):'<div class="card empty">Everything is stocked. You are ready to open.</div>'}`;
+async function api(method, path, body) {
+  const r = await fetch(path, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(S.token ? { Authorization: 'Bearer ' + S.token } : {})
+    },
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  const d = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, d };
 }
-function itemsView(){
-  if(S.view==='add')return addView();
-  if(S.view==='detail')return detail();
-  const act=active(),arc=S.items.filter(i=>i.status==='ARCHIVED');
-  return `<h1>${isOwner()?'Items':'Ingredients'}</h1>${isOwner()?`<p><button class="btn" onclick="go('items','add')">Add ingredient</button></p>`:''}
-  ${act.length?act.map(i=>itemRow(i,`go('items','detail',${i.id})`)).join(''):'<div class="card empty">No stock records yet.</div>'}
-  ${isOwner()&&arc.length?`<h2 style="margin-top:22px">Archived</h2>${arc.map(i=>`<div class="card row" style="cursor:default"><div><b>${esc(i.n)}</b></div><div><button class="btn ghost" onclick="setStatus(${i.id},'ACTIVE')">Restore</button> <button class="btn danger" onclick="del(${i.id})">Delete permanently</button></div></div>`).join('')}`:''}`;
-}
-function addView(){
-  return `<button class="back" onclick="go('items')">← Back</button><h1>Add ingredient</h1><div class="card">
-  <label for="an">Name</label><input id="an" maxlength="60"><label for="au">Unit (kg, L, pcs)</label><input id="au" maxlength="20">
-  <label for="ac">Current stock</label><input id="ac" type="number" min="0" step="any" inputmode="decimal"><label for="am">Minimum stock</label><input id="am" type="number" min="0" step="any" inputmode="decimal">
-  <div class="err">${esc(S.err)}</div><button class="btn" style="margin-top:12px" onclick="addItem()">Save ingredient</button></div>`;
-}
-async function addItem(){
-  const b={n:$('#an').value.trim(),u:$('#au').value.trim(),c:parseFloat($('#ac').value),m:parseFloat($('#am').value)};
-  if(!b.n||!b.u||isNaN(b.c)||isNaN(b.m)||b.c<0||b.m<0){S.err='Fill in every field with valid values.';render();return}
-  const r=await api('POST','/api/items',b);if(!r.ok){S.err=r.d.error;render();return}await refresh();go('items');
-}
-function detail(){
-  const i=S.items.find(x=>x.id===S.sel);if(!i)return `<button class="back" onclick="go('items')">← Back</button><div class="empty">Not found.</div>`;
-  if(!S._logsFor||S._logsFor!==i.id+':'+i.c){S._logsFor=i.id+':'+i.c;api('GET','/api/items/'+i.id+'/logs').then(r=>{S.logs=r.d.logs||[];render()})}
-  return `<button class="back" onclick="go('items')">← Back</button><h1>${esc(i.n)}</h1><div class="card"><div class="row" style="cursor:default"><div><b style="font-size:1.4rem">${i.c} ${esc(i.u)}</b><br><small>Minimum ${i.m} ${esc(i.u)}</small></div>${tag(i.s)}</div></div>
-  <p><button class="btn" onclick="go('log','count',${i.id})">Update count</button> ${isOwner()?`<button class="btn ghost" onclick="setStatus(${i.id},'ARCHIVED')">Archive ingredient</button> <button class="btn danger" onclick="del(${i.id})">Delete ingredient</button>`:''}</p>
-  <h2>Recent counts</h2>${S.logs.length?S.logs.map(l=>`<div class="card"><b>${l.quantity} ${esc(i.u)}</b> <small class="mute">· ${esc(l.user)} · ${new Date(l.logged_at).toLocaleString()}</small></div>`).join(''):'<div class="card empty">No counts yet.</div>'}`;
-}
-async function setStatus(id,status){await api('PATCH','/api/items/'+id+'/status',{status});await refresh();go('items')}
-async function del(id){if(!confirm('Delete this ingredient and its history? This cannot be undone.'))return;await api('DELETE','/api/items/'+id);await refresh();go('items')}
-function logStock(){
-  if(S.view==='saved'){const i=S.items.find(x=>x.id===S.sel)||{};return `<h1>Count saved</h1><div class="card"><b>${esc(i.n||'')}</b>: ${i.c} ${esc(i.u||'')} ${i.s?tag(i.s):''}</div><button class="btn" onclick="go('log')">Count another</button> <button class="btn ghost" onclick="go('home')">Back to Home</button>`}
-  if(S.view==='count'){
-    const i=S.items.find(x=>x.id===S.sel);if(!i)return '';
-    return `<button class="back" onclick="go('log')">← Back</button><h1>${esc(i.n)}</h1><div class="card"><label for="cc">Current stock (${esc(i.u)})</label><input id="cc" type="number" min="0" step="any" inputmode="decimal" value="${esc(S.count)}">
-    ${isOwner()?`<label for="cm">Minimum stock</label><input id="cm" type="number" min="0" step="any" inputmode="decimal" value="${S.min!==''?esc(S.min):i.m}">`:`<p class="mute">Minimum stock: ${i.m} ${esc(i.u)}</p>`}
-    <div class="err">${esc(S.err)}</div><button class="btn" style="margin-top:12px" onclick="saveCount(${i.id})">Save Count</button></div>`;
-  }
-  const a=active();return `<h1>Log Stock</h1><p class="mute">Pick an ingredient to count.</p>${a.length?a.map(i=>itemRow(i,`go('log','count',${i.id})`)).join(''):'<div class="card empty">No stock records yet.</div>'}`;
-}
-async function saveCount(id){
-  const c=parseFloat($('#cc').value);S.count=$('#cc').value;
-  if($('#cc').value.trim()===''){S.err='Required';render();return}
-  if(isNaN(c)||c<0){S.err='Enter a number that is 0 or more.';render();return}
-  const b={c};if(isOwner()&&$('#cm')){const m=parseFloat($('#cm').value);if(!isNaN(m)&&m>=0)b.m=m}
-  const r=await api('PUT','/api/items/'+id,b);if(!r.ok){S.err=r.d.error;render();return}await refresh();go('log','saved',id);
-}
-function alerts(){
-  if(S.view==='alert'){
-    const i=S.items.find(x=>x.id===S.sel);if(!i)return '';const done=S.rev.includes(i.id);
-    return `<button class="back" onclick="go('alerts')">← Back</button><h1>${esc(i.n)}</h1><div class="card"><b>${i.c} ${esc(i.u)}</b> left. Minimum is ${i.m} ${esc(i.u)}. ${tag(i.s)}</div>
-    ${done?'<div class="card" style="background:var(--grnbg);color:var(--grn)"><b>Alert reviewed</b></div>':`<button class="btn" onclick="review(${i.id})">Mark as Reviewed</button>`}`;
-  }
-  const at=attention();return `<h1>Alerts</h1>${at.length?at.map(i=>`<div class="card row" onclick="go('alerts','alert',${i.id})"><div><b>${esc(i.n)}</b><br><small>${i.c} ${esc(i.u)} left · minimum ${i.m}</small></div><div>${tag(i.s)}${S.rev.includes(i.id)?' <small class="mute">Reviewed</small>':''}</div></div>`).join(''):'<div class="card empty">No low-stock alerts.</div>'}`;
-}
-async function review(id){await api('POST','/api/items/'+id+'/review');await refresh();render()}
-function accounts(){
-  if(!S._users){api('GET','/api/users').then(r=>{S.users=r.d.users||[];S._users=true;render()})}
-  return `<h1>Accounts</h1>${S.users.map(u=>`<div class="card row" style="cursor:default"><div><b>${esc(u.username)}</b> <small class="mute">· ${u.role}</small></div>${u.username!==S.username?`<button class="btn ghost" onclick="delUser('${esc(u.username)}')">Delete</button>`:'<small class="mute">You</small>'}</div>`).join('')}
-  <h2 style="margin-top:20px">Add account</h2><div class="card"><label for="nu">Username</label><input id="nu" autocapitalize="none"><label for="np">Password (6+ characters)</label><input id="np" type="password"><label for="nr">Role</label><select id="nr"><option value="staff">Staff</option><option value="owner">Owner</option></select>
-  <div class="err">${esc(S.err)}</div><button class="btn" style="margin-top:12px" onclick="addUser()">Add account</button></div>
-  <h2 style="margin-top:20px">Change my password</h2><div class="card"><label for="cp">Current password</label><input id="cp" type="password"><label for="cn">New password</label><input id="cn" type="password"><div class="err" id="perr">${esc(S.msg)}</div><button class="btn" style="margin-top:12px" onclick="chPw()">Change password</button></div>`;
-}
-async function addUser(){const r=await api('POST','/api/users',{username:$('#nu').value,password:$('#np').value,role:$('#nr').value});if(!r.ok){S.err=r.d.error;render();return}S._users=false;S.err='';render()}
-async function delUser(u){if(!confirm('Delete account '+u+'?'))return;await api('DELETE','/api/users',{username:u});S._users=false;render()}
-async function chPw(){const r=await api('PUT','/api/password',{current:$('#cp').value,password:$('#cn').value});S.msg=r.ok?'Password changed.':r.d.error;render()}
 
-function render(){
-  const focus=document.activeElement&&document.activeElement.id,val=focus&&document.activeElement.value;
-  if(!S.token){$('#root').innerHTML=loginView();}
-  else{
-    const body={home,items:itemsView,log:logStock,alerts,accounts}[S.tab]();
-    $('#root').innerHTML=shell(body);
-  }
-  if(focus&&$('#'+focus)){const e=$('#'+focus);if(val!==undefined&&e.value!==val)e.value=val;}
+// Separates literal ingredients (e.g., Fresh Milk, Sugar) from non-ingredient items (e.g., LPG Gas, Paper Cups)
+const NON_INGREDIENT_RE = /\b(lpg|gas|cup|cups|lid|lids|straw|straws|napkin|napkins|bag|bags|tissue|tissues|box|boxes|wrap|foil|cleaner|soap|sponge|bottle|bottles)\b/i;
+function kindOf(item) {
+  const raw = String(item.cat || item.category || item.type || item.kind || '').toLowerCase();
+  if (raw === 'item' || raw === 'items' || raw === 'supply' || raw === 'non-ingredient') return 'item';
+  if (raw === 'ingredient' || raw === 'ingredients') return 'ingredient';
+  return NON_INGREDIENT_RE.test(String(item.n || '')) ? 'item' : 'ingredient';
 }
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!S.token&&$('#p'))doLogin()});
+const kindLabel = item => kindOf(item) === 'item' ? 'Item' : 'Ingredient';
+
+const tagCls = s => s === 'Out of stock' ? 'Out' : s;
+const tag = s => `<span class="tag t-${tagCls(s)}">${esc(s)}</span>`;
+const isOwner = () => S.role === 'owner';
+
+async function refresh() {
+  const r = await api('GET', '/api/state');
+  if (r.status === 401) {
+    logout();
+    return;
+  }
+  S.items = r.d.items || [];
+  S.rev = r.d.rev || [];
+}
+
+function logout() {
+  S.token = null;
+  S.role = null;
+  S.username = null;
+  S.showLogout = false;
+  S.tab = 'home';
+  S.view = null;
+  S.sel = null;
+  S.err = '';
+  S.msg = '';
+  S._users = false;
+  render();
+}
+
+function go(tab, view = null, sel = null) {
+  S.tab = tab;
+  S.view = view;
+  S.sel = sel;
+  S.err = '';
+  S.msg = '';
+  S.count = '';
+  S.min = '';
+  render();
+}
+
+const active = () => S.items.filter(i => i.status === 'ACTIVE');
+const attention = () => active().filter(i => i.s !== 'OK');
+
+function bannerHtml() {
+  if (!S.msg) return '';
+  return `<div class="banner ${S.msgType}" role="status">${esc(S.msg)}</div>`;
+}
+
+function loginView() {
+  return `
+    <div class="login">
+      <h1>STOCKBANTAY</h1>
+      <p class="mute" style="margin-top:0;margin-bottom:16px">Know what is about to run out before you open.</p>
+      <div class="card">
+        <div class="tabs">
+          <button type="button" class="${S.role_tab === 'owner' ? 'on' : ''}" onclick="S.role_tab='owner';S.err='';render()">Owner</button>
+          <button type="button" class="${S.role_tab === 'staff' ? 'on' : ''}" onclick="S.role_tab='staff';S.err='';render()">Staff</button>
+        </div>
+        <label for="u">Username</label>
+        <input id="u" autocomplete="username" autocapitalize="none" placeholder="Enter username" class="${S.err ? 'invalid' : ''}">
+        <label for="p">Password</label>
+        <input id="p" type="password" autocomplete="current-password" placeholder="Enter password" class="${S.err ? 'invalid' : ''}">
+        ${S.err ? `<div class="err" id="lerr">Error • ${esc(S.err)}</div>` : ''}
+        <button type="button" class="btn" style="width:100%;margin-top:16px" id="lb" ${S.busy ? 'disabled' : ''} onclick="doLogin()">
+          ${S.busy ? 'Logging in...' : 'Log in'}
+        </button>
+      </div>
+    </div>`;
+}
+
+async function doLogin() {
+  if (S.busy) return;
+  const username = $('#u').value.trim();
+  const password = $('#p').value;
+  if (!username || !password) {
+    S.err = 'Required. Enter your username and password.';
+    render();
+    return;
+  }
+  S.busy = true;
+  S.err = '';
+  render();
+  const r = await api('POST', '/api/login', { role: S.role_tab, username, password });
+  S.busy = false;
+  if (!r.ok) {
+    S.err = r.status === 429
+      ? 'Too many attempts. Try again in a minute.'
+      : (r.d.error || 'Could not log in. Please try again.');
+    render();
+    return;
+  }
+  S.token = r.d.token;
+  S.role = r.d.role;
+  S.username = r.d.username;
+  S.err = '';
+  S.tab = 'home';
+  await refresh();
+  go('home');
+}
+
+function shell(inner) {
+  // Use case aligned navigation:
+  // Shop Owner: Home, Ingredients & Items (separated), Log Stock, Alerts, Accounts
+  // Cafe Staff: Home (View Stock Status), Log Stock, Alerts (View Low-Stock Reminders)
+  const nav = isOwner()
+    ? [
+        ['home', 'Home'],
+        ['items', 'Ingredients & Items'],
+        ['log', 'Log Stock'],
+        ['alerts', 'Alerts'],
+        ['accounts', 'Accounts']
+      ]
+    : [
+        ['home', 'Stock Status'],
+        ['log', 'Log Stock'],
+        ['alerts', 'Alerts']
+      ];
+
+  const alertCount = attention().length;
+  const n = nav.map(([k, l]) =>
+    `<button type="button" class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">
+      <span>${l}</span>
+      ${k === 'alerts' && alertCount ? `<span class="tag t-Low">${alertCount}</span>` : ''}
+    </button>`
+  ).join('');
+
+  const mobileNav = nav.map(([k, l]) =>
+    `<button type="button" class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">
+      ${l}${k === 'alerts' && alertCount ? ` (${alertCount})` : ''}
+    </button>`
+  ).join('');
+
+  return `
+    <div class="app">
+      <nav class="side" aria-label="Primary navigation">
+        <div class="logo">STOCKBANTAY</div>
+        ${n}
+        <div class="sp"></div>
+        <div class="side-meta">${esc(S.username)} · ${esc(S.role)}</div>
+        <button type="button" onclick="S.showLogout=true;render()">Log out</button>
+      </nav>
+      <main>
+        ${inner}
+      </main>
+      <nav class="bar" aria-label="Mobile navigation">
+        ${mobileNav}
+        <button type="button" onclick="S.showLogout=true;render()">Log out</button>
+      </nav>
+    </div>
+    ${S.showLogout ? `
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+        <div class="card">
+          <h2 id="logout-title" style="margin-top:0">Log out of StockBantay?</h2>
+          <p class="mute" style="margin:0">You will need to log in again to view or update stock.</p>
+          <div class="acts">
+            <button type="button" class="btn ghost" onclick="S.showLogout=false;render()">Cancel</button>
+            <button type="button" class="btn" onclick="logout()">Log out</button>
+          </div>
+        </div>
+      </div>` : ''}`;
+}
+
+const itemRow = (i, to, showKind = true) => `
+  <div class="card row" onclick="${to}">
+    <div>
+      <b>${esc(i.n)}</b>${showKind ? `<span class="tag t-kind">${kindLabel(i)}</span>` : ''}<br>
+      <small>${i.c} ${esc(i.u)} · minimum ${i.m} ${esc(i.u)}</small>
+    </div>
+    ${tag(i.s)}
+  </div>`;
+
+function staffStockLevelSection(list, titleText) {
+  const ing = list.filter(i => kindOf(i) === 'ingredient');
+  const sup = list.filter(i => kindOf(i) === 'item');
+  return `
+    <h2>${titleText} — Ingredients</h2>
+    ${ing.length
+      ? ing.map(i => itemRow(i, `go('log','count',${i.id})`, false)).join('')
+      : '<div class="card empty">No ingredients recorded yet.</div>'}
+    <h2>${titleText} — Items</h2>
+    ${sup.length
+      ? sup.map(i => itemRow(i, `go('log','count',${i.id})`, false)).join('')
+      : '<div class="card empty">No items recorded yet.</div>'}`;
+}
+
+function home() {
+  const a = active();
+  const at = attention();
+  const out = a.filter(i => i.s === 'Out of stock').length;
+  const low = a.filter(i => i.s === 'Low').length;
+  const ok = Math.max(0, a.length - out - low);
+
+  if (!isOwner()) {
+    return `
+      <h1>Stock Status</h1>
+      ${bannerHtml()}
+      <p class="mute" style="margin-top:0;margin-bottom:16px">View current stock levels of ingredients and items, or tap any entry to log a count.</p>
+      <div class="grid">
+        <div class="card"><b>${out}</b><small class="mute">Out of stock</small></div>
+        <div class="card"><b>${low}</b><small class="mute">Low</small></div>
+        <div class="card"><b>${ok}</b><small class="mute">OK</small></div>
+      </div>
+      <h2>Needs attention</h2>
+      ${at.length
+        ? at.map(i => itemRow(i, `go('log','count',${i.id})`, true)).join('')
+        : '<div class="card empty">Everything is stocked. You are ready to open.</div>'}
+      ${staffStockLevelSection(a, 'Current Stock Levels')}`;
+  }
+
+  return `
+    <h1>Home</h1>
+    ${bannerHtml()}
+    <div class="grid">
+      <div class="card"><b>${out}</b><small class="mute">Out of stock</small></div>
+      <div class="card"><b>${low}</b><small class="mute">Low</small></div>
+      <div class="card"><b>${ok}</b><small class="mute">OK</small></div>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn" onclick="go('items')">Manage Ingredients &amp; Items</button>
+      <button type="button" class="btn ghost" onclick="go('log')">Log Stock</button>
+    </div>
+    <h2>Needs attention</h2>
+    ${at.length
+      ? at.map(i => itemRow(i, `go('items','detail',${i.id})`, true)).join('')
+      : '<div class="card empty">Everything is stocked. You are ready to open.</div>'}`;
+}
+
+function itemsView() {
+  if (!isOwner()) return home();
+  if (S.view === 'add') return addView();
+  if (S.view === 'detail') return detail();
+
+  const act = active();
+  const arc = S.items.filter(i => i.status === 'ARCHIVED');
+  const ingAct = act.filter(i => kindOf(i) === 'ingredient');
+  const supAct = act.filter(i => kindOf(i) === 'item');
+
+  const filtered = S.catalog_tab === 'ingredient'
+    ? ingAct
+    : (S.catalog_tab === 'item' ? supAct : act);
+
+  return `
+    <h1>Ingredients &amp; Items</h1>
+    ${bannerHtml()}
+    <div class="tabs">
+      <button type="button" class="${S.catalog_tab === 'all' ? 'on' : ''}" onclick="S.catalog_tab='all';render()">All (${act.length})</button>
+      <button type="button" class="${S.catalog_tab === 'ingredient' ? 'on' : ''}" onclick="S.catalog_tab='ingredient';render()">Ingredients (${ingAct.length})</button>
+      <button type="button" class="${S.catalog_tab === 'item' ? 'on' : ''}" onclick="S.catalog_tab='item';render()">Items (${supAct.length})</button>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn" onclick="S.add_kind='ingredient';go('items','add')">+ Add Ingredient</button>
+      <button type="button" class="btn ghost" onclick="S.add_kind='item';go('items','add')">+ Add Item</button>
+    </div>
+    ${S.catalog_tab === 'all' ? `
+      <h2>Ingredients <span class="mute" style="font-family:system-ui,sans-serif;font-weight:400">(Fresh milk, sugar, coffee beans, etc.)</span></h2>
+      ${ingAct.length
+        ? ingAct.map(i => itemRow(i, `go('items','detail',${i.id})`, false)).join('')
+        : '<div class="card empty">No ingredients yet.</div>'}
+      <h2>Items <span class="mute" style="font-family:system-ui,sans-serif;font-weight:400">(LPG gas, paper cups, packaging, etc.)</span></h2>
+      ${supAct.length
+        ? supAct.map(i => itemRow(i, `go('items','detail',${i.id})`, false)).join('')
+        : '<div class="card empty">No items yet.</div>'}
+    ` : (
+      filtered.length
+        ? filtered.map(i => itemRow(i, `go('items','detail',${i.id})`, false)).join('')
+        : `<div class="card empty">No ${S.catalog_tab === 'ingredient' ? 'ingredients' : 'items'} yet.</div>`
+    )}
+    ${arc.length ? `
+      <h2>Archived</h2>
+      ${arc.map(i => `
+        <div class="card row" style="cursor:default">
+          <div><b>${esc(i.n)}</b><span class="tag t-kind">${kindLabel(i)}</span></div>
+          <div class="actions-row" style="margin:0">
+            <button type="button" class="btn ghost" onclick="setStatus(${i.id},'ACTIVE')">Restore</button>
+            <button type="button" class="btn danger" onclick="del(${i.id})">Delete permanently</button>
+          </div>
+        </div>`).join('')}` : ''}`;
+}
+
+function addView() {
+  const isAddItem = S.add_kind === 'item';
+  return `
+    <button type="button" class="back" onclick="go('items')">← Back</button>
+    <h1>${isAddItem ? 'Add item' : 'Add ingredient'}</h1>
+    <div class="card">
+      <label for="ak">Category</label>
+      <select id="ak" onchange="S.add_kind=this.value">
+        <option value="ingredient" ${!isAddItem ? 'selected' : ''}>Ingredient (e.g., Fresh Milk, Sugar)</option>
+        <option value="item" ${isAddItem ? 'selected' : ''}>Item (e.g., LPG Gas, Paper Cups)</option>
+      </select>
+      <label for="an">Name</label>
+      <input id="an" maxlength="60" placeholder="${isAddItem ? 'e.g. LPG Gas, Paper Cups' : 'e.g. Fresh Milk, Sugar'}" class="${S.err ? 'invalid' : ''}">
+      <label for="au">Unit (kg, L, pcs, tank)</label>
+      <input id="au" maxlength="20" placeholder="e.g. kg, L, pcs" class="${S.err ? 'invalid' : ''}">
+      <label for="ac">Current stock</label>
+      <input id="ac" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter quantity" class="${S.err ? 'invalid' : ''}">
+      <label for="am">Minimum stock</label>
+      <input id="am" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter minimum quantity" class="${S.err ? 'invalid' : ''}">
+      ${S.err ? `<div class="err">Error • ${esc(S.err)}</div>` : ''}
+      <div class="actions-row" style="margin-bottom:0">
+        <button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="addItem()">${isAddItem ? 'Save item' : 'Save ingredient'}</button>
+        <button type="button" class="btn ghost" onclick="go('items')">Cancel</button>
+      </div>
+    </div>`;
+}
+
+async function addItem() {
+  if (S.busy) return;
+  const kind = $('#ak') ? $('#ak').value : S.add_kind;
+  const b = {
+    n: $('#an').value.trim(),
+    u: $('#au').value.trim(),
+    c: parseFloat($('#ac').value),
+    m: parseFloat($('#am').value)
+  };
+  if (!b.n || !b.u || $('#ac').value.trim() === '' || $('#am').value.trim() === '' || isNaN(b.c) || isNaN(b.m) || b.c < 0 || b.m < 0) {
+    S.err = 'Enter a quantity of 0 or more and fill in every required field.';
+    render();
+    return;
+  }
+  S.busy = true;
+  render();
+  const r = await api('POST', '/api/items', b);
+  S.busy = false;
+  if (!r.ok) {
+    S.err = r.d.error || 'Could not save. Please try again.';
+    render();
+    return;
+  }
+  await refresh();
+  S.msg = kind === 'item' ? 'Item saved.' : 'Ingredient saved.';
+  S.msgType = 'success';
+  S.tab = 'items';
+  S.view = null;
+  S.err = '';
+  render();
+}
+
+function detail() {
+  const i = S.items.find(x => x.id === S.sel);
+  if (!i) return `<button type="button" class="back" onclick="go('items')">← Back</button><div class="card empty">Not found.</div>`;
+  if (!S._logsFor || S._logsFor !== i.id + ':' + i.c) {
+    S._logsFor = i.id + ':' + i.c;
+    api('GET', '/api/items/' + i.id + '/logs').then(r => {
+      S.logs = r.d.logs || [];
+      render();
+    });
+  }
+
+  const kLabel = kindLabel(i);
+  const belowMin = i.s !== 'OK';
+  return `
+    <button type="button" class="back" onclick="go('items')">← Back</button>
+    <h1>${esc(i.n)} <span class="tag t-kind">${kLabel}</span></h1>
+    ${belowMin ? `<div class="banner warning">${esc(i.n)} is ${i.s === 'Out of stock' ? 'out of stock' : 'below minimum stock'} (${i.c} ${esc(i.u)} of ${i.m} ${esc(i.u)} min).</div>` : ''}
+    <div class="card">
+      <div class="row" style="cursor:default">
+        <div>
+          <b style="font-size:20px">${i.c} ${esc(i.u)}</b><br>
+          <small>Minimum ${i.m} ${esc(i.u)}</small>
+        </div>
+        ${tag(i.s)}
+      </div>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn" onclick="go('log','count',${i.id})">Update count</button>
+      ${isOwner() ? `
+        <button type="button" class="btn ghost" onclick="setStatus(${i.id},'ARCHIVED')">Archive ${kLabel.toLowerCase()}</button>
+        <button type="button" class="btn danger" onclick="del(${i.id})">Delete ${kLabel.toLowerCase()}</button>` : ''}
+    </div>
+    <h2>Recent counts</h2>
+    ${S.logs.length
+      ? S.logs.map(l => `<div class="card"><b>${l.quantity} ${esc(i.u)}</b> <small class="mute">· ${esc(l.user)} · ${new Date(l.logged_at).toLocaleString()}</small></div>`).join('')
+      : '<div class="card empty">No counts yet.</div>'}`;
+}
+
+async function setStatus(id, status) {
+  await api('PATCH', '/api/items/' + id + '/status', { status });
+  await refresh();
+  S.msg = status === 'ARCHIVED' ? 'Entry archived.' : 'Entry restored.';
+  S.msgType = 'success';
+  S.tab = 'items';
+  S.view = null;
+  render();
+}
+
+async function del(id) {
+  if (!confirm('Delete this entry and its history? This cannot be undone.')) return;
+  await api('DELETE', '/api/items/' + id);
+  await refresh();
+  S.msg = 'Entry deleted.';
+  S.msgType = 'success';
+  S.tab = 'items';
+  S.view = null;
+  render();
+}
+
+function logStock() {
+  if (S.view === 'saved') {
+    const i = S.items.find(x => x.id === S.sel) || {};
+    return `
+      <h1>Count saved</h1>
+      <div class="banner success">Stock count saved.</div>
+      <div class="card">
+        <div class="row" style="cursor:default">
+          <div><b>${esc(i.n || '')}</b>: ${i.c ?? ''} ${esc(i.u || '')}</div>
+          ${i.s ? tag(i.s) : ''}
+        </div>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn" onclick="go('log')">Count another</button>
+        <button type="button" class="btn ghost" onclick="go('home')">Back to ${isOwner() ? 'Home' : 'Stock Status'}</button>
+      </div>`;
+  }
+
+  if (S.view === 'count') {
+    const i = S.items.find(x => x.id === S.sel);
+    if (!i) return '';
+    return `
+      <button type="button" class="back" onclick="go('log')">← Back</button>
+      <h1>${esc(i.n)} <span class="tag t-kind">${kindLabel(i)}</span></h1>
+      <div class="card">
+        <label for="cc">Current stock (${esc(i.u)})</label>
+        <input id="cc" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter quantity" value="${esc(S.count)}" class="${S.err ? 'invalid' : ''}">
+        ${isOwner()
+          ? `<label for="cm">Minimum stock</label><input id="cm" type="number" min="0" step="any" inputmode="decimal" placeholder="Enter minimum quantity" value="${S.min !== '' ? esc(S.min) : i.m}">`
+          : `<p class="mute" style="margin:12px 0 0">Minimum stock: ${i.m} ${esc(i.u)}</p>`}
+        ${S.err ? `<div class="err">Error • ${esc(S.err)}</div>` : ''}
+        <div class="actions-row" style="margin-bottom:0">
+          <button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="saveCount(${i.id})">Save Count</button>
+          <button type="button" class="btn ghost" onclick="go('log')">Cancel</button>
+        </div>
+      </div>`;
+  }
+
+  const a = active();
+  const ing = a.filter(i => kindOf(i) === 'ingredient');
+  const sup = a.filter(i => kindOf(i) === 'item');
+  return `
+    <h1>Log Stock</h1>
+    ${bannerHtml()}
+    <p class="mute" style="margin-top:0;margin-bottom:16px">Pick an ingredient or item to log a count.</p>
+    <h2>Ingredients</h2>
+    ${ing.length
+      ? ing.map(i => itemRow(i, `go('log','count',${i.id})`, false)).join('')
+      : '<div class="card empty">No ingredients yet.</div>'}
+    <h2>Items</h2>
+    ${sup.length
+      ? sup.map(i => itemRow(i, `go('log','count',${i.id})`, false)).join('')
+      : '<div class="card empty">No items yet.</div>'}`;
+}
+
+async function saveCount(id) {
+  if (S.busy) return;
+  const raw = $('#cc').value;
+  S.count = raw;
+  if ($('#cm')) S.min = $('#cm').value;
+
+  if (raw.trim() === '') {
+    S.err = 'Required. Enter a quantity of 0 or more.';
+    render();
+    return;
+  }
+  const c = parseFloat(raw);
+  if (isNaN(c) || c < 0) {
+    S.err = 'Enter a quantity of 0 or more.';
+    render();
+    return;
+  }
+
+  const b = { c };
+  if (isOwner() && $('#cm')) {
+    const m = parseFloat($('#cm').value);
+    if (!isNaN(m) && m >= 0) b.m = m;
+  }
+
+  S.busy = true;
+  render();
+  const r = await api('PUT', '/api/items/' + id, b);
+  S.busy = false;
+  if (!r.ok) {
+    S.err = r.d.error || 'Could not save. Please try again.';
+    render();
+    return;
+  }
+  await refresh();
+  S.err = '';
+  S.tab = 'log';
+  S.view = 'saved';
+  S.sel = id;
+  render();
+}
+
+function alerts() {
+  if (S.view === 'alert') {
+    const i = S.items.find(x => x.id === S.sel);
+    if (!i) return '';
+    const done = S.rev.includes(i.id);
+    return `
+      <button type="button" class="back" onclick="go('alerts')">← Back</button>
+      <h1>${esc(i.n)} <span class="tag t-kind">${kindLabel(i)}</span></h1>
+      <div class="banner warning">${esc(i.n)} is below minimum stock.</div>
+      <div class="card">
+        <div class="row" style="cursor:default">
+          <div><b>${i.c} ${esc(i.u)}</b> left · Minimum is ${i.m} ${esc(i.u)}</div>
+          ${tag(i.s)}
+        </div>
+      </div>
+      ${done
+        ? '<div class="banner success">Alert reviewed</div>'
+        : (isOwner()
+          ? `<button type="button" class="btn" ${S.busy ? 'disabled' : ''} onclick="review(${i.id})">Mark as Reviewed</button>`
+          : `<p class="mute">Low-stock reminder active. Log a new count under <b>Log Stock</b> once restocked.</p>`)}`;
+  }
+
+  const at = attention();
+  return `
+    <h1>Alerts</h1>
+    ${bannerHtml()}
+    ${at.length
+      ? at.map(i => `
+        <div class="card row" onclick="go('alerts','alert',${i.id})">
+          <div>
+            <b>${esc(i.n)}</b><span class="tag t-kind">${kindLabel(i)}</span><br>
+            <small>${i.c} ${esc(i.u)} left · minimum ${i.m} ${esc(i.u)}</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${tag(i.s)}
+            ${S.rev.includes(i.id) ? '<span class="tag t-OK">Reviewed</span>' : ''}
+          </div>
+        </div>`).join('')
+      : '<div class="card empty">No low-stock alerts.</div>'}`;
+}
+
+async function review(id) {
+  if (S.busy) return;
+  S.busy = true;
+  render();
+  await api('POST', '/api/items/' + id + '/review');
+  await refresh();
+  S.busy = false;
+  render();
+}
+
+function accounts() {
+  if (!isOwner()) return home();
+  if (!S._users) {
+    api('GET', '/api/users').then(r => {
+      S.users = r.d.users || [];
+      S._users = true;
+      render();
+    });
+  }
+  return `
+    <h1>Accounts</h1>
+    ${bannerHtml()}
+    ${S.users.map(u => `
+      <div class="card row" style="cursor:default">
+        <div><b>${esc(u.username)}</b> <small class="mute">· ${esc(u.role)}</small></div>
+        ${u.username !== S.username
+          ? `<button type="button" class="btn ghost" onclick="delUser('${esc(u.username)}')">Delete</button>`
+          : '<small class="mute">You</small>'}
+      </div>`).join('')}
+    <h2>Add account</h2>
+    <div class="card">
+      <label for="nu">Username</label>
+      <input id="nu" autocapitalize="none" placeholder="Enter username">
+      <label for="np">Password (6+ characters)</label>
+      <input id="np" type="password" placeholder="Enter password">
+      <label for="nr">Role</label>
+      <select id="nr">
+        <option value="staff">Staff</option>
+        <option value="owner">Owner</option>
+      </select>
+      ${S.err ? `<div class="err">Error • ${esc(S.err)}</div>` : ''}
+      <button type="button" class="btn" style="margin-top:16px" onclick="addUser()">Add account</button>
+    </div>
+    <h2>Change my password</h2>
+    <div class="card">
+      <label for="cp">Current password</label>
+      <input id="cp" type="password" placeholder="Enter current password">
+      <label for="cn">New password</label>
+      <input id="cn" type="password" placeholder="Enter new password">
+      ${S.msg ? `<div class="banner ${S.msgType}" style="margin-top:12px;margin-bottom:0">${esc(S.msg)}</div>` : ''}
+      <button type="button" class="btn" style="margin-top:16px" onclick="chPw()">Change password</button>
+    </div>`;
+}
+
+async function addUser() {
+  const r = await api('POST', '/api/users', {
+    username: $('#nu').value,
+    password: $('#np').value,
+    role: $('#nr').value
+  });
+  if (!r.ok) {
+    S.err = r.d.error || 'Could not add account.';
+    render();
+    return;
+  }
+  S._users = false;
+  S.err = '';
+  S.msg = 'Account added.';
+  S.msgType = 'success';
+  render();
+}
+
+async function delUser(u) {
+  if (!confirm('Delete account ' + u + '?')) return;
+  await api('DELETE', '/api/users', { username: u });
+  S._users = false;
+  S.msg = 'Account deleted.';
+  S.msgType = 'success';
+  render();
+}
+
+async function chPw() {
+  const r = await api('PUT', '/api/password', {
+    current: $('#cp').value,
+    password: $('#cn').value
+  });
+  S.msg = r.ok ? 'Password changed.' : (r.d.error || 'Could not change password.');
+  S.msgType = r.ok ? 'success' : 'error';
+  render();
+}
+
+function render() {
+  const focus = document.activeElement && document.activeElement.id;
+  const val = focus && document.activeElement.value;
+  if (!S.token) {
+    $('#root').innerHTML = loginView();
+  } else {
+    const body = { home, items: itemsView, log: logStock, alerts, accounts }[S.tab]();
+    $('#root').innerHTML = shell(body);
+  }
+  if (focus && $('#' + focus)) {
+    const e = $('#' + focus);
+    if (val !== undefined && e.value !== val) e.value = val;
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !S.token && $('#p')) doLogin();
+});
+
 render();
-</script></body></html>
+</script>
+</body>
+</html>
